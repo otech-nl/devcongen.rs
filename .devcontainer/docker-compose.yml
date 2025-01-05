@@ -1,7 +1,0 @@
-services:
-  app:
-    build: ./app
-    env_file: devcontainer.env
-    volumes:
-      - ..:/workspace:cached
-    tty: true

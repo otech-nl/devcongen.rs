@@ -1,12 +1,27 @@
 {
-	"name": "Base",
-	"dockerComposeFile": "../docker-compose.yml",
-	"service": "app",
-	"workspaceFolder": "/workspace",
-	"customizations": {
-		"vscode": {
-			"extensions": [],
-			"settings": {}
-		}
-	}
+    "name": "main",
+    "dockerComposeFile": "../compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspace",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "DavidAnson.vscode-markdownlint",
+                "esbenp.prettier-vscode",
+                "GitHub.copilot",
+                "GitHub.vscode-pull-request-github",
+                "hbenl.vscode-test-explorer",
+                "hediet.vscode-drawio",
+                "tamasfe.even-better-toml",
+                "Swellaby.vscode-rust-test-adapter",
+                "charliermarsh.ruff",
+                "ms-python.python",
+                "ms-python.debugpy"
+            ],
+            "settings": {
+                "editor.formatOnSave": true,
+                "python.formatting.provider": "ruff"
+            }
+        }
+    }
 }

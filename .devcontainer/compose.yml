@@ -1,0 +1,10 @@
+services:
+  app:
+    env_file: devcontainer.env
+    build:
+      context: ./app
+      args:
+        DEBIAN_VERSION: bookworm-slim
+    volumes:
+      - ..:/workspace:cached
+    tty: true
