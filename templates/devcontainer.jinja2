@@ -1,0 +1,41 @@
+{
+        "name": "{{ name }}",
+        "dockerComposeFile": "../compose.yml",
+        "service": "{{ service.unwrap_or(name) }}",
+        "workspaceFolder": "/workspace",
+        "customizations": {
+            "vscode": {
+                "extensions": [
+                    "DavidAnson.vscode-markdownlint",
+                    "esbenp.prettier-vscode",
+                    "GitHub.copilot",
+                    "GitHub.vscode-pull-request-github",
+                    "hbenl.vscode-test-explorer",
+                    "hediet.vscode-drawio",
+                    "tamasfe.even-better-toml",
+                    "Swellaby.vscode-rust-test-adapter",
+{%- match lang %}
+{% when Language::py | Language::uv %}
+                    "charliermarsh.ruff", 
+                    "ms-python.python", 
+                    "ms-python.debugpy"
+{% when Language::rs %}
+                    "rust-lang.rust-analyzer", 
+                    "vadimcn.vscode-lldb"
+{% when Language::cc %}
+                    "ms-vscode.cpptools"
+{%- endmatch %}
+                ],
+                "settings": {
+                    "editor.formatOnSave": true,
+{%- match lang %}
+{% when Language::py | Language::uv %}
+                    "python.formatting.provider": "ruff"
+{% when Language::rs %}
+                    "rust-analyzer.check.command": "check"
+{% when Language::cc %}
+{%- endmatch %}
+                }
+            }
+        }
+    }

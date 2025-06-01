@@ -1,0 +1,26 @@
+ARG DEBIAN_VERSION=latest
+
+FROM debian:${DEBIAN_VERSION}
+
+WORKDIR /workspace
+
+RUN apt-get update && apt-get upgrade -y
+RUN apt-get install -y build-essential curl git unzip vim wget
+
+{%- match lang %}
+{% when Language::py %}
+RUN apt-get install -y python3-pip
+{% when Language::rs %}
+# Default rust is outdated
+# RUN apt-get install -y rust-all
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+ENV PATH=\"/root/.cargo/bin:${PATH}"
+{% when Language::cc %}
+RUN apt-get install -y clang
+{% when Language::uv %}
+RUN wget -qO- https://astral.sh/uv/install.sh | sh
+RUN /root/.local/bin/uv init || true
+RUN /root/.local/bin/uv python install
+RUN /root/.local/bin/uv sync
+{% when _ %}
+{% endmatch %}

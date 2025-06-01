@@ -1,0 +1,13 @@
+services:
+{%- for service in services %}
+    app:
+        env_file: devcontainer.env
+        build:
+            context: ./{{ service }}
+            args:
+            DEBIAN_VERSION: bookworm-slim
+        volumes:
+            - ..:/workspace:cached
+        tty: true
+        
+{% endfor %}
