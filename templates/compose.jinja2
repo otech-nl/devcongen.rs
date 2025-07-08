@@ -5,7 +5,7 @@ services:
         build:
             context: ./{{ service }}
             args:
-            DEBIAN_VERSION: bookworm-slim
+                DEBIAN_VERSION: bookworm-slim
         volumes:
             - ..:/workspace:cached
         tty: true
