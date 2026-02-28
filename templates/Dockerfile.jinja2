@@ -7,20 +7,32 @@ WORKDIR /workspace
 RUN apt-get update && apt-get upgrade -y
 RUN apt-get install -y build-essential curl git unzip vim wget
 
+ARG UID=1000
+ARG GID=1000
+ARG UNAME=devuser
+
+RUN echo root:nimda | chpasswd
+RUN groupadd -g $GID -o $UNAME && \
+useradd -m -u $UID -g $GID -o -s /bin/bash $UNAME
+
 {%- match lang %}
 {% when Language::py %}
 RUN apt-get install -y python3-pip
+
+USER $UNAME
 {% when Language::rs %}
+USER $UNAME
 # Default rust is outdated
-# RUN apt-get install -y rust-all
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-ENV PATH="/root/.cargo/bin:${PATH}"
+ENV PATH="/home/${UNAME}/.cargo/bin:${PATH}"
 {% when Language::cc %}
 RUN apt-get install -y clang
+USER $UNAME
 {% when Language::uv %}
 RUN wget -qO- https://astral.sh/uv/install.sh | sh
-RUN /root/.local/bin/uv init || true
-RUN /root/.local/bin/uv python install
-RUN /root/.local/bin/uv sync
+USER $UNAME
+RUN /home/${UNAME}/.local/bin/uv init || true
+RUN /home/${UNAME}/.local/bin/uv python install
+RUN /home/${UNAME}/.local/bin/uv sync
 {% when _ %}
 {% endmatch %}

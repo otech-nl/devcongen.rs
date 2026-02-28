@@ -116,7 +116,7 @@ fn main() -> anyhow::Result<()> {
         &devcontainer,
     )?;
 
-    println!("Devcontainer files generated in {}", args.target.display());
+    println!("Devcontainer files for {:?} generated in {}", args.lang, args.target.display());
     println!("You can now open the project in a devcontainer environment.");
 
     Ok(())
