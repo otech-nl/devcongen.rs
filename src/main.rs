@@ -11,6 +11,7 @@ pub enum Language {
     py,
     cc,
     uv,
+    node,
 }
 
 /// Tool for generating devcontainer files
@@ -29,7 +30,7 @@ pub struct Arguments {
     #[clap(long, default_value = ".devcontainer")]
     pub target: PathBuf,
 
-    /// target directory for the devcontainer files
+    /// overwrite existing files in the target directory
     #[clap(short, long, default_value_t = false)]
     pub force: bool,
 }
