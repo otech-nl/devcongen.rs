@@ -5,9 +5,9 @@ services:
         build:
             context: ./{{ service }}
             args:
-                DEBIAN_VERSION: trixie-slim
+                ALPINE_VERSION: latest
         volumes:
-            - ..:/workspace:cached
+            - ..:/{{ name }}:cached
         tty: true
         
 {% endfor %}

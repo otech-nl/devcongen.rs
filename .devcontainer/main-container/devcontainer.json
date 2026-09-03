@@ -1,8 +1,8 @@
 {
-        "name": "app",
+        "name": "devcongen",
         "dockerComposeFile": "../compose.yml",
         "service": "app",
-        "workspaceFolder": "/workspace",
+        "workspaceFolder": "/devcongen",
         "customizations": {
             "vscode": {
                 "extensions": [
@@ -13,16 +13,14 @@
                     "hbenl.vscode-test-explorer",
                     "hediet.vscode-drawio",
                     "tamasfe.even-better-toml",
+                    "rust-lang.rust-analyzer", 
                     "Swellaby.vscode-rust-test-adapter",
-                    "charliermarsh.ruff", 
-                    "ms-python.python", 
-                    "ms-python.debugpy"
+                    "vadimcn.vscode-lldb"
 
                 ],
                 "settings": {
                     "editor.formatOnSave": true,
                     "python.formatting.provider": "ruff"
-
                 }
             }
         }

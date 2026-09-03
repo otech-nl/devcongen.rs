@@ -1,25 +1,23 @@
-ARG DEBIAN_VERSION=latest
+ARG ALPINE_VERSION=latest
 
-FROM debian:${DEBIAN_VERSION}
+FROM alpine:${ALPINE_VERSION}
 
-WORKDIR /workspace
+WORKDIR /{{ name }}
 
-RUN apt-get update && apt-get upgrade -y
-RUN apt-get install -y build-essential curl git unzip vim wget
+RUN apk add --no-cache bash build-base curl git sudo unzip vim wget
 
 ARG UID=1000
 ARG GID=1000
 ARG UNAME=devuser
 
-RUN echo root:nimda | chpasswd
-RUN groupadd -g $GID -o $UNAME && \
-    useradd -m -u $UID -g $GID -o -s /bin/bash $UNAME && \
-    usermod -aG sudo $UNAME && \
+RUN echo root:nimda | chpasswd && \
+    addgroup -g $GID $UNAME && \
+    adduser -D -u $UID -G $UNAME -s /bin/bash $UNAME && \
     echo "$UNAME ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
 
 {%- match lang %}
 {% when Language::py %}
-RUN apt-get install -y python3-pip
+RUN apk add --no-cache py3-pip
 
 USER $UNAME
 {% when Language::rs %}
@@ -29,8 +27,11 @@ USER $UNAME
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
 ENV PATH="/home/${UNAME}/.cargo/bin:${PATH}"
+
+RUN curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
+RUN cargo binstall --no-confirm bacon
 {% when Language::cc %}
-RUN apt-get install -y clang
+RUN apk add --no-cache clang
 
 USER $UNAME
 {% when Language::uv %}
@@ -42,8 +43,7 @@ RUN /home/${UNAME}/.local/bin/uv init || true
 RUN /home/${UNAME}/.local/bin/uv python install
 RUN /home/${UNAME}/.local/bin/uv sync
 {% when Language::node %}
-RUN curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
-RUN apt-get install -y nodejs
+RUN apk add --no-cache nodejs npm
 
 USER $UNAME
 {% when _ %}

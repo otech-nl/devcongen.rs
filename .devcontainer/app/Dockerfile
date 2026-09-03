@@ -1,23 +1,24 @@
-ARG DEBIAN_VERSION=latest
+ARG ALPINE_VERSION=latest
 
-FROM debian:${DEBIAN_VERSION}
+FROM alpine:${ALPINE_VERSION}
 
-WORKDIR /workspace
+WORKDIR /devcongen
 
-RUN apt-get update && apt-get upgrade -y
-RUN apt-get install -y build-essential curl git unzip vim wget
+RUN apk add --no-cache bash build-base curl git unzip vim wget
 
 
 ARG UID=1000
 ARG GID=1000
 ARG UNAME=devuser
 
-RUN echo root:nimda | chpasswd
-RUN groupadd -g $GID -o $UNAME && \
-useradd -m -u $UID -g $GID -o -s /bin/bash $UNAME
+RUN echo root:nimda | chpasswd && \
+	addgroup -g $GID $UNAME && \
+	adduser -D -u $UID -G $UNAME -s /bin/bash $UNAME
 
 USER $UNAME
 
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-# ENV PATH="/home/${UNAME}/.cargo/bin:${PATH}"
-RUN . "$HOME/.cargo/env"
+ENV PATH="/home/${UNAME}/.cargo/bin:${PATH}"
+
+RUN curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
+RUN cargo binstall --no-confirm bacon

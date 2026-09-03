@@ -23,7 +23,7 @@ pub struct Arguments {
     pub lang: Language,
 
     /// name of the project
-    #[clap(default_value = "app")]
+    #[clap(default_value = "")]
     pub name: String,
 
     /// target directory for the devcontainer files
@@ -38,6 +38,7 @@ pub struct Arguments {
 #[derive(Template)]
 #[template(path = "Dockerfile.jinja2")]
 struct Dockerfile {
+    name: String,
     lang: Language,
 }
 
@@ -50,6 +51,7 @@ struct Env {
 #[derive(Template)]
 #[template(path = "compose.jinja2")]
 struct Compose<'a> {
+    name: String,
     services: &'a [&'a str],
 }
 
@@ -76,7 +78,7 @@ fn write<T: Template>(filename: &PathBuf, content: &T) -> anyhow::Result<()> {
 }
 
 fn main() -> anyhow::Result<()> {
-    let args = Arguments::parse();
+    let mut args = Arguments::parse();
 
     if args.target.exists() {
         if !args.force {
@@ -89,7 +91,15 @@ fn main() -> anyhow::Result<()> {
         }
     }
 
+    if args.name.is_empty() {
+        args.name = std::env::current_dir()?
+            .file_name()
+            .and_then(|n| n.to_str().map(|s| s.to_string()))
+            .unwrap_or_else(|| "project".to_string());
+    }
+
     let dockerfile = Dockerfile {
+        name: args.name.clone(),
         lang: args.lang.clone(),
     };
     write(
@@ -103,12 +113,13 @@ fn main() -> anyhow::Result<()> {
     write(&get_path(&args.target, "devcontainer.env")?, &env)?;
 
     let compose = Compose {
+        name: args.name.clone(),
         services: &vec![args.name.as_str()],
     };
     write(&get_path(&args.target, "compose.yml")?, &compose)?;
 
     let devcontainer = Devcontainer {
-        name: &args.name,
+        name: args.name.as_str(),
         lang: args.lang.clone(),
         service: Some("app"),
     };
@@ -117,7 +128,11 @@ fn main() -> anyhow::Result<()> {
         &devcontainer,
     )?;
 
-    println!("Devcontainer files for {:?} generated in {}", args.lang, args.target.display());
+    println!(
+        "Devcontainer files for {:?} generated in {}",
+        args.lang,
+        args.target.display()
+    );
     println!("You can now open the project in a devcontainer environment.");
 
     Ok(())

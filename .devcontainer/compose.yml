@@ -6,5 +6,5 @@ services:
       args:
         - DEBIAN_VERSION=trixie-slim
     volumes:
-      - ..:/workspace:cached
+      - ..:/devcongen:cached
     tty: true
