@@ -1,0 +1,12 @@
+{
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "rust-lang.rust-analyzer", 
+                "Swellaby.vscode-rust-test-adapter",
+                "vadimcn.vscode-lldb"
+
+            ]
+        }
+    }
+}

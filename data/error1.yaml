@@ -1,0 +1,30 @@
+vars:
+  name: my-project
+
+env:
+  DISPLAY: :0
+  LANG: C.UTF-8
+
+devcontainer:
+  layers:
+    - alpine
+    - rust
+    - clap
+  customizations:
+    vscode:
+      extensions:
+        - DavidAnson.vscode-markdownlint
+
+compose:
+  layers:
+    - base
+    - default
+  influxdb:
+    image: influxdb:2.7
+
+dockerfile:
+  my-app:
+    - alpine/from
+    - alpine/base
+    - devuser
+    - rustup

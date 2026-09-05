@@ -1,0 +1,23 @@
+{
+    "name": "{{name}}",
+    "dockerComposeFile": "../compose.yml",
+    "service": "{{name}}",
+    "workspaceFolder": "/{{name}}",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "DavidAnson.vscode-markdownlint",
+                "esbenp.prettier-vscode",
+                "GitHub.copilot",
+                "GitHub.vscode-pull-request-github",
+                "hbenl.vscode-test-explorer",
+                "hediet.vscode-drawio",
+                "tamasfe.even-better-toml"
+
+            ],
+            "settings": {
+                "editor.formatOnSave": true
+            }
+        }
+    }
+}

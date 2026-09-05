@@ -1,0 +1,37 @@
+vars:
+  name: my-project
+
+env:
+  DISPLAY: :0
+  LANG: C.UTF-8
+
+devcontainer:
+  layers:
+    - base
+    - rust
+  customizations:
+    vscode:
+      extensions:
+        - ms-vscode.makefile-tools
+
+compose:
+  layers:
+    - base
+  services:
+    influxdb:
+      image: influxdb:2.7
+    my-project:
+      build:
+        args:
+          - DEBIAN_VERSION=trixie-slim
+
+dockerfile:
+  main:
+    layers:
+      - alpine/from
+      - alpine/base
+      - devuser
+      - rustup
+    instructions:
+      - RUN cargo install cargo-machete
+      - ENV PATH="/home/${UNAME}/.cargo/bin:${PATH}"

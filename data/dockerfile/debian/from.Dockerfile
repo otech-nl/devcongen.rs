@@ -1,0 +1,3 @@
+ARG DEBIAN_VERSION=latest
+
+FROM debian:${DEBIAN_VERSION}

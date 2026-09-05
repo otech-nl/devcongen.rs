@@ -1,0 +1,23 @@
+vars:
+  name: my-project
+
+env:
+  DISPLAY: :0
+  LANG: C.UTF-8
+
+devcontainer:
+  layers:
+    - base
+    - cc
+
+compose:
+  layers:
+    - base
+
+dockerfile:
+  my-project:
+    - alpine/from
+    - alpine/upgrade
+    - alpine/base
+    - alpine/cc
+    - devuser

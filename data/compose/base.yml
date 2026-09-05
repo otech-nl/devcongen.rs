@@ -1,0 +1,8 @@
+services:
+  {{ name }}:
+    env_file: devcontainer.env
+    build:
+      context: ./{{dockerfile}}
+    volumes:
+      - ..:/{{name}}:cached
+    tty: true

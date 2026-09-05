@@ -1,0 +1,23 @@
+vars:
+  name: my-project
+
+env:
+  DISPLAY: :0
+  LANG: C.UTF-8
+
+devcontainer:
+  layers:
+    - base
+    - rust
+
+compose:
+  layers:
+    - base
+
+dockerfile:
+  my-project:
+    - alpine/rust
+    - alpine/upgrade
+    - alpine/base
+    - devuser
+    - rust-components
