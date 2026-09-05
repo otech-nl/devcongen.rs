@@ -1,6 +1,6 @@
 services:
 {%- for service in services %}
-    app:
+    {{ name }}:
         env_file: devcontainer.env
         build:
             context: ./{{ service }}

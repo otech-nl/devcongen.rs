@@ -2,7 +2,7 @@ services:
   app:
     env_file: devcontainer.env
     build:
-      context: ./app
+      context: ./devcongen
       args:
         - DEBIAN_VERSION=trixie-slim
     volumes:

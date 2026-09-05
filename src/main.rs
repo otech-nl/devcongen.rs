@@ -95,7 +95,11 @@ fn main() -> anyhow::Result<()> {
         args.name = std::env::current_dir()?
             .file_name()
             .and_then(|n| n.to_str().map(|s| s.to_string()))
-            .unwrap_or_else(|| "project".to_string());
+            .unwrap_or_else(|| "app".to_string());
+        println!(
+            "Project name not specified. Using current directory name as project name: {}",
+            args.name
+        );
     }
 
     let dockerfile = Dockerfile {
@@ -121,7 +125,7 @@ fn main() -> anyhow::Result<()> {
     let devcontainer = Devcontainer {
         name: args.name.as_str(),
         lang: args.lang.clone(),
-        service: Some("app"),
+        service: Some(&args.name),
     };
     write(
         &get_path(&args.target.join("main-container"), "devcontainer.json")?,

@@ -4,14 +4,15 @@ FROM alpine:${ALPINE_VERSION}
 
 WORKDIR /{{ name }}
 
+RUN apk upgrade --no-cache
 RUN apk add --no-cache bash build-base curl git sudo unzip vim wget
 
 ARG UID=1000
 ARG GID=1000
 ARG UNAME=devuser
 
-RUN echo root:nimda | chpasswd && \
-    addgroup -g $GID $UNAME && \
+RUN echo root:nimda | chpasswd
+RUN addgroup -g $GID $UNAME && \
     adduser -D -u $UID -G $UNAME -s /bin/bash $UNAME && \
     echo "$UNAME ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
 
